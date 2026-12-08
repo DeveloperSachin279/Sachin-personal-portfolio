@@ -1,123 +1,141 @@
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import { useInView } from 'react-intersection-observer';
-import { Code2, Palette, Smartphone, Zap, Database, Layout } from 'lucide-react';
+import {
+  Code2,
+  Palette,
+  Database,
+  Layout,
+  GitBranch,
+  Box,
+  Brain,
+  Server,
+} from 'lucide-react';
+import { TiltCard } from './ui/TiltCard';
+import { SKILL_GROUPS, SKILLS, type SkillGroup } from '../data/portfolio';
+
+const skillIcons = [
+  Layout,
+  Palette,
+  Server,
+  Brain,
+  Database,
+  Box,
+  Code2,
+  GitBranch,
+];
 
 export function Skills() {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.2,
-  });
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
+  const [activeTab, setActiveTab] = useState<SkillGroup['id']>('all');
 
-  const skills = [
-    { 
-      name: 'HTML & CSS', 
-      level: 95, 
-      icon: Code2,
-      expertise: 'Expert',
-      color: 'from-orange-500 to-red-500'
-    },
-    { 
-      name: 'JavaScript', 
-      level: 90, 
-      icon: Zap,
-      expertise: 'Expert',
-      color: 'from-yellow-500 to-orange-500'
-    },
-    { 
-      name: 'React', 
-      level: 85, 
-      icon: Layout,
-      expertise: 'Advanced',
-      color: 'from-blue-500 to-cyan-500'
-    },
-    { 
-      name: 'Tailwind CSS', 
-      level: 92, 
-      icon: Palette,
-      expertise: 'Expert',
-      color: 'from-cyan-500 to-blue-500'
-    },
-    { 
-      name: 'Python', 
-      level: 80, 
-      icon: Database,
-      expertise: 'Intermediate',
-      color: 'from-blue-600 to-indigo-600'
-    },
-    { 
-      name: 'Responsive Design', 
-      level: 95, 
-      icon: Smartphone,
-      expertise: 'Expert',
-      color: 'from-purple-500 to-pink-500'
-    },
-  ];
+  const filteredSkills =
+    activeTab === 'all' ? SKILLS : SKILLS.filter((s) => s.category === activeTab);
 
   return (
-    <section id="skills" className="py-20 px-6 lg:px-8 bg-[#faf9f7] relative overflow-hidden">
-      <div className="absolute inset-0 -z-10 opacity-5">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-black rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#cd7f32] rounded-full blur-3xl" />
-      </div>
+    <section
+      id="skills"
+      aria-label="Technical Skills"
+      className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative bg-[#050608] overflow-hidden"
+    >
+      <div className="absolute top-1/3 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-[150px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto" ref={ref}>
+      <div className="max-w-7xl mx-auto relative z-10" ref={ref}>
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-14"
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl gradient-text mb-6">Skills & Expertise</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-black to-[#cd7f32] mx-auto rounded-full" />
-          <p className="text-gray-600 mt-6 max-w-2xl mx-auto text-lg">
-            Technologies and tools I use to bring your ideas to life
+          <span className="text-xs font-mono-tech uppercase tracking-widest text-cyan-400 font-semibold mb-2 block">
+            02 // Technical Matrix
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white tracking-tight mb-4">
+            Engineering Stack &amp; Capabilities
+          </h2>
+          <div className="w-20 h-1 bg-gradient-to-r from-cyan-400 to-amber-400 mx-auto rounded-full mb-4" />
+          <p className="text-zinc-400 max-w-xl mx-auto text-sm sm:text-base">
+            From frontend 3D canvases to Python AI pipelines and containerized deployments.
           </p>
+
+          {/* Filter Pills */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
+            {SKILL_GROUPS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
+                  activeTab === tab.id
+                    ? 'bg-gradient-to-r from-cyan-300 to-amber-400 text-black font-bold shadow-md shadow-cyan-500/15'
+                    : 'bg-white/[0.04] text-zinc-400 hover:text-white border border-white/10 hover:border-white/20'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skills.map((skill, index) => (
-            <motion.div
-              key={skill.name}
-              initial={{ opacity: 0, y: 50 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.1 * index }}
-              whileHover={{ y: -5 }}
-              className="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:border-[#cd7f32]"
-            >
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-3">
-                  <div className={`bg-gradient-to-br ${skill.color} p-3 rounded-xl text-white shadow-md`}>
-                    <skill.icon size={24} />
-                  </div>
-                  <div>
-                    <h3 className="text-gray-800">{skill.name}</h3>
-                    <span className="text-sm text-[#cd7f32]">{skill.expertise}</span>
-                  </div>
-                </div>
-              </div>
+        {/* Skills Bento Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {filteredSkills.map((skill, index) => {
+            const Icon = skillIcons[index % skillIcons.length];
+            return (
+              <motion.div
+                key={skill.name}
+                layout
+                initial={{ opacity: 0, y: 22 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.45, delay: 0.04 * index }}
+              >
+                <TiltCard maxTilt={9}>
+                  <div className="glass-panel rounded-2xl p-5 sm:p-6 border border-white/10 hover:border-cyan-400/40 transition-all flex flex-col justify-between h-full group">
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-cyan-400 group-hover:scale-110 group-hover:border-cyan-400/40 transition-all">
+                          <Icon size={21} />
+                        </div>
+                        <span className="text-xs font-mono-tech font-bold text-amber-300 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20">
+                          {skill.level}%
+                        </span>
+                      </div>
 
-              <div className="relative h-3 bg-gray-200 rounded-full overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={inView ? { width: `${skill.level}%` } : {}}
-                  transition={{ duration: 1, delay: 0.2 + index * 0.1, ease: "easeOut" }}
-                  className={`absolute top-0 left-0 h-full bg-gradient-to-r ${skill.color} rounded-full`}
-                />
-              </div>
+                      <h3 className="font-display font-bold text-base sm:text-lg text-white mb-1 group-hover:text-cyan-300 transition-colors">
+                        {skill.name}
+                      </h3>
+                      <p className="text-[11px] font-mono-tech uppercase tracking-wider text-cyan-400/80 mb-2.5">
+                        {skill.tag}
+                      </p>
+                      <p className="text-xs text-zinc-400 leading-relaxed mb-4">
+                        {skill.description}
+                      </p>
 
-              <div className="flex justify-between items-center mt-2">
-                <span className="text-sm text-gray-500">Proficiency</span>
-                <motion.span
-                  initial={{ opacity: 0 }}
-                  animate={inView ? { opacity: 1 } : {}}
-                  transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
-                  className="gradient-text"
-                >
-                  {skill.level}%
-                </motion.span>
-              </div>
-            </motion.div>
-          ))}
+                      <div className="flex flex-wrap gap-1.5 mb-5">
+                        {skill.tools.map((tool) => (
+                          <span
+                            key={tool}
+                            className="px-2 py-0.5 text-[10px] font-mono-tech bg-white/[0.04] text-zinc-300 rounded border border-white/[0.07]"
+                          >
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="relative h-1.5 bg-white/10 rounded-full overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={inView ? { width: `${skill.level}%` } : {}}
+                        transition={{ duration: 0.9, delay: 0.15 + index * 0.05, ease: 'easeOut' }}
+                        className="absolute top-0 left-0 h-full bg-gradient-to-r from-cyan-400 to-amber-400 rounded-full"
+                      />
+                    </div>
+                  </div>
+                </TiltCard>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
