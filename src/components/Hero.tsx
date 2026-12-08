@@ -10,6 +10,7 @@ import {
   MapPin,
   Command,
   GitBranch,
+  ArrowUpRight,
 } from 'lucide-react';
 import sachinHeroImg from '../assets/sachin-hero.jpg';
 import { PROFILE, PROJECTS, TECH_TICKER } from '../data/portfolio';
@@ -83,7 +84,15 @@ export function Hero({ onOpenCommandPalette }: HeroProps) {
               transition={{ duration: 0.75, delay: 0.24 }}
             >
               I'm <strong className="text-white font-semibold">{PROFILE.name}</strong> — AI &amp; Data Science engineer, Full-Stack Developer, and founder of{' '}
-              <span className="text-amber-300 font-semibold">{PROFILE.brand}</span>. From Gemini-powered EdTech and EV smart systems to high-converting client web apps, I ship products built to perform.
+              <a
+                href={PROFILE.studioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-amber-300 hover:text-cyan-300 font-semibold underline decoration-amber-400/40 underline-offset-4 transition-colors"
+              >
+                {PROFILE.studioName} ({PROFILE.brand})
+              </a>
+              . From Gemini-powered EdTech and EV smart systems to high-converting client web apps, I ship products built to perform.
             </motion.p>
 
             {/* Primary Action Row */}
@@ -179,21 +188,27 @@ export function Hero({ onOpenCommandPalette }: HeroProps) {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050608] via-[#050608]/20 to-transparent pointer-events-none" />
               </div>
 
-              {/* Top Floating Badge: Auraforge */}
-              <motion.div
+              {/* Top Floating Badge: What The Studio (auraforge.site) */}
+              <motion.a
+                href={PROFILE.studioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.65, delay: 0.55 }}
-                className="absolute top-4 left-4 sm:-top-4 sm:-left-4 glass-panel-accent rounded-2xl p-3 flex items-center gap-2.5"
+                className="absolute top-4 left-4 sm:-top-4 sm:-left-4 glass-panel-accent rounded-2xl p-3 flex items-center gap-2.5 hover:border-amber-400/50 transition-colors group"
               >
                 <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-300 to-amber-400 flex items-center justify-center text-black shadow-md">
                   <Sparkles size={15} />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-white leading-tight">{PROFILE.brand} Studio</p>
-                  <p className="text-[10px] font-mono-tech text-cyan-300">Digital Craft &amp; AI</p>
+                  <p className="text-xs font-bold text-white leading-tight flex items-center gap-1 group-hover:text-amber-300 transition-colors">
+                    <span>{PROFILE.studioName}</span>
+                    <ArrowUpRight size={12} />
+                  </p>
+                  <p className="text-[10px] font-mono-tech text-cyan-300">auraforge.site</p>
                 </div>
-              </motion.div>
+              </motion.a>
 
               {/* Bottom Floating Telemetry Card */}
               <motion.div

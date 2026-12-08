@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { useInView } from 'react-intersection-observer';
-import { Code, Brain, Palette, Workflow, Check, ArrowRight, Calendar } from 'lucide-react';
+import { Code, Brain, Palette, Workflow, Check, ArrowRight, Calendar, ExternalLink, Sparkles } from 'lucide-react';
 import { TiltCard } from './ui/TiltCard';
 import { PROFILE } from '../data/portfolio';
 import { scrollToSection } from '../utils/navigation';
@@ -75,15 +75,65 @@ export function Services() {
           className="text-center mb-14"
         >
           <span className="text-xs font-mono-tech uppercase tracking-widest text-amber-400 font-semibold mb-2 block">
-            04 // {PROFILE.brand} Studio Capabilities
+            04 // {PROFILE.studioName} · {PROFILE.brand}
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white tracking-tight mb-4">
             How I Help Teams &amp; Founders Ship
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-cyan-400 to-amber-400 mx-auto rounded-full mb-4" />
           <p className="text-zinc-400 max-w-xl mx-auto text-sm sm:text-base">
-            Available for full-time engineering roles, internships, and select freelance builds through {PROFILE.brand}.
+            Available for full-time engineering roles, internships, and end-to-end client builds through{' '}
+            <a
+              href={PROFILE.studioUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-amber-300 hover:text-cyan-300 underline decoration-amber-400/40 underline-offset-4"
+            >
+              {PROFILE.studioName} (auraforge.site)
+            </a>
+            .
           </p>
+        </motion.div>
+
+        {/* Featured Studio Spotlight Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.55, delay: 0.05 }}
+          className="mb-8 glass-panel-accent rounded-3xl p-6 sm:p-8 border border-amber-400/25 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
+        >
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-[11px] font-mono-tech text-amber-300 mb-3">
+              <Sparkles size={12} />
+              <span>OUR OFFICIAL STUDIO · AURAFORGE.SITE</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-display font-bold text-white mb-2">
+              {PROFILE.studioName} <span className="text-zinc-400 font-normal text-lg">by {PROFILE.brand}</span>
+            </h3>
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              A product-minded digital studio crafting standout websites, mobile apps, AI automation &amp; chatbots, brand identity, and targeted growth campaigns — built with direct founder collaboration, transparent scoping, and ongoing launch support.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full lg:w-auto">
+            <a
+              href={PROFILE.studioUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3 rounded-full font-display font-bold text-sm text-black bg-gradient-to-r from-amber-300 via-[#d4af37] to-cyan-300 hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/15"
+            >
+              <span>Visit auraforge.site</span>
+              <ExternalLink size={16} />
+            </a>
+            <button
+              type="button"
+              onClick={() => scrollToSection('#contact')}
+              className="px-6 py-3 rounded-full font-display font-semibold text-sm text-white bg-white/[0.05] border border-white/15 hover:border-cyan-400/45 transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Work With Us</span>
+              <ArrowRight size={15} />
+            </button>
+          </div>
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">

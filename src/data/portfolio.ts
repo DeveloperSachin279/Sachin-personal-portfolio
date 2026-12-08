@@ -44,7 +44,9 @@ export interface SkillItem {
 export const PROFILE = {
   name: 'Sachin Lodhi',
   brand: 'Auraforge',
-  tagline: 'AI & Full-Stack Engineer · Creative 3D Web Architect',
+  studioName: 'What The Studio',
+  studioUrl: 'https://auraforge.site',
+  tagline: 'AI & Full-Stack Engineer · Founder @ What The Studio',
   location: 'Bhopal, Madhya Pradesh, India',
   availability: 'Open for AI/Full-Stack Roles & High-Impact Freelance Builds',
   email: 'sachinlodhi76023@gmail.com',
@@ -75,6 +77,27 @@ export const TECH_TICKER = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'what-the-studio',
+    title: 'What The Studio (Auraforge)',
+    subtitle: 'Digital Product, AI Automation & Brand Growth Studio',
+    category: 'client',
+    description:
+      'Official digital agency & product studio platform (auraforge.site) delivering websites, mobile apps, AI chatbots/automation, brand identity, and performance marketing with direct founder collaboration.',
+    highlights: [
+      'Full-stack web, mobile app, and custom AI automation delivery',
+      'Direct communication model with transparent scoping and post-launch support',
+      'Live studio showcase hosted at auraforge.site',
+    ],
+    tags: ['TypeScript', 'React', 'Brand & UI/UX', 'AI & Growth'],
+    language: 'React, TypeScript, Tailwind & Motion',
+    liveUrl: 'https://auraforge.site',
+    githubUrl: 'https://github.com/DeveloperSachin279',
+    featured: true,
+    year: '2026',
+    accent: 'gold',
+    status: 'Live',
+  },
   {
     id: 'no-dues-system',
     title: 'No-Dues Management System',
@@ -437,13 +460,13 @@ export const EXPERIENCE_AND_ACHIEVEMENTS: ExperienceItem[] = [
   },
   {
     id: 'auraforge',
-    role: 'Founder & Creative Developer',
-    organization: 'Auraforge Studio',
-    period: 'Freelance & Studio',
+    role: 'Founder & Creative Developer — What The Studio',
+    organization: 'Auraforge · auraforge.site',
+    period: 'Studio & Agency',
     type: 'experience',
     badge: 'Studio Lead',
     summary:
-      'Leading end-to-end web engineering, 3D interactive portfolios, automation tools, and conversion-focused client platforms for startups and founders.',
+      'Leading What The Studio (auraforge.site) — shipping custom websites, mobile apps, AI automation, brand identities, and digital growth campaigns for founders and businesses.',
   },
   {
     id: 'ideathon',

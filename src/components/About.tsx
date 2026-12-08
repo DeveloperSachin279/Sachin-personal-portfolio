@@ -54,7 +54,7 @@ export function About() {
       icon: Cpu,
       value: 'AI + Web',
       label: 'Dual Specialization',
-      detail: 'B.Tech CSE (AI & DS) + Auraforge Studio Lead',
+      detail: 'B.Tech CSE (AI & DS) + What The Studio Lead',
       accent: 'text-violet-400',
     },
   ];
@@ -123,7 +123,16 @@ export function About() {
                 </p>
 
                 <p className="text-sm sm:text-base text-zinc-400 leading-relaxed mb-7">
-                  Through <span className="text-amber-300 font-semibold">{PROFILE.brand}</span> and previous frontend engineering experience at Cognifyz Technologies, I focus on clean architecture, responsive cross-device UX, and memorable 3D interfaces that turn visitors into users and clients.
+                  Through{' '}
+                  <a
+                    href={PROFILE.studioUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-amber-300 hover:text-cyan-300 font-semibold underline decoration-amber-400/40 underline-offset-4 transition-colors"
+                  >
+                    {PROFILE.studioName} (auraforge.site)
+                  </a>{' '}
+                  and previous frontend engineering experience at Cognifyz Technologies, I focus on clean architecture, responsive cross-device UX, and memorable 3D interfaces that turn visitors into users and clients.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">

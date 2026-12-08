@@ -10,6 +10,7 @@ import {
   Linkedin,
   FolderGit2,
   Compass,
+  Globe,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { PROFILE, PROJECTS, type ProjectItem } from '../data/portfolio';
@@ -94,7 +95,7 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Jump to a section, search 13 projects, or run an action..."
+                placeholder={`Jump to a section, search ${PROJECTS.length} projects, or run an action...`}
                 className="w-full bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none"
               />
               <button
@@ -138,6 +139,19 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
                       <Copy size={14} className="text-cyan-400 shrink-0" />
                       <span>Copy Email</span>
                     </button>
+                    <a
+                      href={PROFILE.studioUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={onClose}
+                      className="col-span-2 flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/30 text-xs text-amber-200"
+                    >
+                      <span className="flex items-center gap-2">
+                        <Globe size={14} className="text-amber-300 shrink-0" />
+                        <span>Visit {PROFILE.studioName} (auraforge.site)</span>
+                      </span>
+                      <ArrowRight size={13} className="text-amber-300" />
+                    </a>
                     <a
                       href={PROFILE.github}
                       target="_blank"

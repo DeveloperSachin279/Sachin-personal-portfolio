@@ -12,6 +12,7 @@ import {
   Check,
   Copy,
   MessageCircle,
+  Globe,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import emailjs from '@emailjs/browser';
@@ -136,7 +137,16 @@ export function Contact() {
                 Reach Out Directly
               </h3>
               <p className="text-xs sm:text-sm text-zinc-400 mb-6 leading-relaxed">
-                Open to full-stack/AI internships, engineering roles, and worldwide freelance projects via {PROFILE.brand}.
+                Open to full-stack/AI internships, engineering roles, and worldwide freelance projects via{' '}
+                <a
+                  href={PROFILE.studioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-amber-300 hover:text-cyan-300 underline decoration-amber-400/40 underline-offset-4"
+                >
+                  {PROFILE.studioName} (auraforge.site)
+                </a>
+                .
               </p>
 
               <div className="space-y-3.5 mb-8">
@@ -189,6 +199,16 @@ export function Contact() {
                       <social.icon size={18} />
                     </a>
                   ))}
+                  <a
+                    href={PROFILE.studioUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="What The Studio (auraforge.site)"
+                    className="px-3.5 h-11 rounded-xl bg-amber-500/10 border border-amber-400/30 hover:border-amber-300 text-amber-200 hover:text-white transition-all flex items-center gap-1.5 text-xs font-mono-tech"
+                  >
+                    <Globe size={15} className="text-amber-300" />
+                    <span>auraforge.site</span>
+                  </a>
                 </div>
               </div>
             </div>

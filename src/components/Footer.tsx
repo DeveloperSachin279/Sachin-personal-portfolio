@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowUp, Github, Linkedin, Instagram, Mail, Phone, FileText, Command } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Instagram, Mail, Phone, FileText, Command, Globe } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { PROFILE } from '../data/portfolio';
 import { scrollToSection } from '../utils/navigation';
@@ -47,7 +47,7 @@ export function Footer({ onOpenCommandPalette }: FooterProps) {
                   {PROFILE.name}
                 </span>
                 <span className="text-[11px] font-mono-tech text-cyan-400">
-                  {PROFILE.brand} Studio · Bhopal, IN
+                  {PROFILE.studioName} · auraforge.site
                 </span>
               </div>
             </div>
@@ -132,6 +132,16 @@ export function Footer({ onOpenCommandPalette }: FooterProps) {
 
             <div className="flex flex-wrap gap-2.5">
               <a
+                href={PROFILE.studioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 text-xs font-mono-tech rounded-full border border-amber-400/30 transition-all"
+              >
+                <Globe size={13} className="text-amber-300" />
+                <span>auraforge.site</span>
+              </a>
+
+              <a
                 href={PROFILE.resumePath}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -155,7 +165,7 @@ export function Footer({ onOpenCommandPalette }: FooterProps) {
 
         <div className="border-t border-white/[0.06] pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <p>
-            © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.brand} Studio. Engineered with React, Tailwind v4 &amp; Three.js.
+            © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.studioName} ({PROFILE.brand}). Engineered with React, Tailwind v4 &amp; Three.js.
           </p>
           <a
             href="#home"
