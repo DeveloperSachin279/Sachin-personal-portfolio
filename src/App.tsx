@@ -10,6 +10,7 @@ import { Services } from './components/Services';
 import { Credentials } from './components/Credentials';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { PortfolioChat } from './components/PortfolioChat';
 import { CommandPalette } from './components/CommandPalette';
 import type { ProjectItem } from './data/portfolio';
 
@@ -29,12 +30,12 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#050608] text-zinc-100 flex flex-col w-full overflow-x-hidden selection:bg-cyan-400/25 selection:text-white">
+    <div className="min-h-screen bg-ivory text-navy flex flex-col w-full overflow-x-hidden selection:bg-pine/25 selection:text-navy">
       <CursorSpotlight />
 
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-cyan-400 focus:text-black focus:font-bold focus:rounded-lg focus:shadow-xl focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-pine focus:text-surface focus:font-bold focus:rounded-lg focus:shadow-xl focus:outline-none"
       >
         Skip to main content
       </a>
@@ -55,6 +56,7 @@ export default function App() {
       </main>
 
       <Footer onOpenCommandPalette={() => setCommandOpen(true)} />
+      <PortfolioChat />
 
       <CommandPalette
         open={commandOpen}
@@ -62,7 +64,7 @@ export default function App() {
         onSelectProject={setSelectedProject}
       />
 
-      <Toaster position="top-right" richColors theme="dark" closeButton />
+      <Toaster position="top-right" richColors theme="light" closeButton />
     </div>
   );
 }

@@ -32,7 +32,7 @@ export function HeroScene3D() {
     // 1. Outer Gold Wireframe Icosahedron
     const icoGeo = new THREE.IcosahedronGeometry(2.35, 1);
     const icoMat = new THREE.MeshBasicMaterial({
-      color: 0xd4af37,
+      color: 0xaa5429,
       wireframe: true,
       transparent: true,
       opacity: 0.18,
@@ -43,7 +43,7 @@ export function HeroScene3D() {
     // 2. Inner Electric Cyan Torus Knot
     const knotGeo = new THREE.TorusKnotGeometry(1.15, 0.24, 96, 16);
     const knotMat = new THREE.MeshStandardMaterial({
-      color: 0x22d3ee,
+      color: 0x276655,
       roughness: 0.25,
       metalness: 0.85,
       wireframe: true,
@@ -56,7 +56,7 @@ export function HeroScene3D() {
     // 3. Orbital Gyro Ring
     const ringGeo = new THREE.TorusGeometry(3.05, 0.015, 12, 120);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x22d3ee,
+      color: 0x276655,
       transparent: true,
       opacity: 0.22,
     });
@@ -69,8 +69,8 @@ export function HeroScene3D() {
     const particlesCount = 240;
     const posArray = new Float32Array(particlesCount * 3);
     const colorArray = new Float32Array(particlesCount * 3);
-    const cyan = new THREE.Color(0x22d3ee);
-    const gold = new THREE.Color(0xf59e0b);
+    const pine = new THREE.Color(0x276655);
+    const clay = new THREE.Color(0xaa5429);
 
     for (let i = 0; i < particlesCount; i++) {
       const idx = i * 3;
@@ -78,7 +78,7 @@ export function HeroScene3D() {
       posArray[idx + 1] = (Math.random() - 0.5) * 12;
       posArray[idx + 2] = (Math.random() - 0.5) * 10;
 
-      const c = i % 3 === 0 ? gold : cyan;
+      const c = i % 3 === 0 ? clay : pine;
       colorArray[idx] = c.r;
       colorArray[idx + 1] = c.g;
       colorArray[idx + 2] = c.b;
@@ -101,13 +101,13 @@ export function HeroScene3D() {
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
     scene.add(ambientLight);
 
-    const cyanLight = new THREE.PointLight(0x22d3ee, 4, 24);
-    cyanLight.position.set(5, 4, 5);
-    scene.add(cyanLight);
+    const pineLight = new THREE.PointLight(0x276655, 4, 24);
+    pineLight.position.set(5, 4, 5);
+    scene.add(pineLight);
 
-    const goldLight = new THREE.PointLight(0xd4af37, 3, 20);
-    goldLight.position.set(-5, -3, 4);
-    scene.add(goldLight);
+    const clayLight = new THREE.PointLight(0xaa5429, 3, 20);
+    clayLight.position.set(-5, -3, 4);
+    scene.add(clayLight);
 
     let mouseX = 0;
     let mouseY = 0;
@@ -194,7 +194,7 @@ export function HeroScene3D() {
   return (
     <div
       ref={mountRef}
-      className="absolute inset-0 pointer-events-none z-0 overflow-hidden opacity-65 sm:opacity-85"
+      className="absolute inset-0 pointer-events-none z-0 overflow-hidden opacity-[0.08]"
       aria-hidden="true"
     />
   );

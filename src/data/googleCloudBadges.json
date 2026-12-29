@@ -1,0 +1,97 @@
+[
+  {
+    "title": "Develop GenAI Apps with Gemini and Streamlit Skill Badge",
+    "date": "2025-11-09",
+    "id": "fb75670b-f3dc-4259-916f-101d6d113d7b"
+  },
+  {
+    "title": "Develop with Apps Script and AppSheet Skill Badge",
+    "date": "2025-11-09",
+    "id": "c8d2eadd-6e20-4560-b861-49e074ae699a"
+  },
+  {
+    "title": "Implement Cloud Collaboration and Productivity Workflows",
+    "date": "2025-11-09",
+    "id": "18bdf99f-f8aa-4d5b-8ae2-8ae74dec33c5"
+  },
+  {
+    "title": "Prompt Design in Vertex AI Skill Badge",
+    "date": "2025-11-09",
+    "id": "3fbfefb3-4e5c-400b-874e-62526bca934b"
+  },
+  {
+    "title": "Analyze Speech and Language with Google APIs Skill Badge",
+    "date": "2025-11-08",
+    "id": "1f9c0968-78d2-4f9f-a1eb-e7101539a620"
+  },
+  {
+    "title": "App Building with AppSheet Skill Badge",
+    "date": "2025-11-08",
+    "id": "243125b0-4306-43fb-9b21-a78dc7ad21f5"
+  },
+  {
+    "title": "Build a Website on Google Cloud Skill Badge",
+    "date": "2025-11-08",
+    "id": "fd7408a1-5490-419b-bfb1-c1f66cce8e27"
+  },
+  {
+    "title": "Set Up a Google Cloud Network Skill Badge",
+    "date": "2025-11-08",
+    "id": "58194d37-2468-43b6-b062-0bcb03ce27ee"
+  },
+  {
+    "title": "The Basics of Google Cloud Compute Skill Badge",
+    "date": "2025-11-08",
+    "id": "af4d29e6-d1a2-49d0-9394-ae94b1b7d4b0"
+  },
+  {
+    "title": "Get Started with Dataplex Skill Badge",
+    "date": "2025-11-07",
+    "id": "a6964f08-94ad-4bc3-ac04-c42164071638"
+  },
+  {
+    "title": "Monitoring in Google Cloud Skill Badge",
+    "date": "2025-11-07",
+    "id": "09acd6a3-de8d-4cdf-98a1-2aaf6d006033"
+  },
+  {
+    "title": "Store, Process, and Manage Data on Google Cloud - Console Skill Badge",
+    "date": "2025-11-07",
+    "id": "b635c3d0-e4f2-4864-a19f-1ce2340542fc"
+  },
+  {
+    "title": "Get Started with Looker Skill Badge",
+    "date": "2025-11-06",
+    "id": "6b57cfb2-0852-44dd-963e-c4fe13ed528c"
+  },
+  {
+    "title": "Implement Cloud Storage and Data Protection Solutions",
+    "date": "2025-11-06",
+    "id": "ad43a815-1881-44de-9da5-843297e10ac6"
+  },
+  {
+    "title": "Implement Speech and Language Solutions with Pre-trained APIs",
+    "date": "2025-11-06",
+    "id": "3173221b-dcf2-4ed0-a6a3-59c185f9339b"
+  },
+  {
+    "title": "Deploy and Manage Applications on Google App Engine",
+    "date": "2025-11-05",
+    "id": "41c6d44c-77eb-46ca-8d31-d1c7043ff33e"
+  },
+  {
+    "title": "Build Serverless Applications with Cloud Run Functions",
+    "date": "2025-11-01",
+    "id": "a7b5cd92-e670-47d9-8171-6140242048a6"
+  },
+  {
+    "title": "Deploy and Secure Serverless APIs with API Gateway",
+    "date": "2025-10-30",
+    "id": "141b4414-e623-4e47-b826-0affe8518b1f"
+  },
+  {
+    "title": "Implement Event-Driven Messaging and Automation Workflows",
+    "date": "2025-10-26",
+    "id": "bd5307a6-70c5-44b2-9fae-e7596af9eb67"
+  }
+]

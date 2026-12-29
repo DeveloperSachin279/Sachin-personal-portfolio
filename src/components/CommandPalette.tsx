@@ -73,7 +73,7 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[90] bg-black/75 backdrop-blur-md flex items-start justify-center pt-[10vh] px-4"
+          className="fixed inset-0 z-[90] bg-navy/45 backdrop-blur-md flex items-start justify-center pt-[10vh] px-4"
           onClick={onClose}
         >
           <motion.div
@@ -85,24 +85,24 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
             role="dialog"
             aria-modal="true"
             aria-label="Quick Command Palette"
-            className="w-full max-w-xl glass-panel-accent rounded-2xl border border-white/15 shadow-2xl overflow-hidden"
+            className="w-full max-w-xl glass-panel-accent rounded-2xl border border-navy/15 shadow-2xl overflow-hidden"
           >
             {/* Search Bar */}
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
-              <Search size={17} className="text-cyan-400 shrink-0" />
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-navy/10">
+              <Search size={17} className="text-pine shrink-0" />
               <input
                 type="text"
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={`Jump to a section, search ${PROJECTS.length} projects, or run an action...`}
-                className="w-full bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+                className="w-full bg-transparent text-sm text-navy placeholder:text-slatecopy focus:outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close palette"
-                className="p-1 text-zinc-400 hover:text-white cursor-pointer"
+                className="p-1 text-slatecopy hover:text-navy cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -112,7 +112,7 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
               {/* Quick Actions */}
               {!q && (
                 <div>
-                  <p className="px-2 pb-1.5 text-[10px] font-mono-tech uppercase tracking-wider text-zinc-500">
+                  <p className="px-2 pb-1.5 text-[10px] font-mono-tech uppercase tracking-wider text-slatecopy">
                     Quick Actions
                   </p>
                   <div className="grid grid-cols-2 gap-2">
@@ -122,9 +122,9 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
                         downloadResume();
                         onClose();
                       }}
-                      className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs text-white cursor-pointer text-left"
+                      className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-navy/[0.04] hover:bg-navy/[0.09] border border-navy/10 text-xs text-navy cursor-pointer text-left"
                     >
-                      <FileText size={14} className="text-amber-400 shrink-0" />
+                      <FileText size={14} className="text-clay shrink-0" />
                       <span>Download Resume</span>
                     </button>
                     <button
@@ -134,9 +134,9 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
                         toast.success('Email copied!');
                         onClose();
                       }}
-                      className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs text-white cursor-pointer text-left"
+                      className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-navy/[0.04] hover:bg-navy/[0.09] border border-navy/10 text-xs text-navy cursor-pointer text-left"
                     >
-                      <Copy size={14} className="text-cyan-400 shrink-0" />
+                      <Copy size={14} className="text-pine shrink-0" />
                       <span>Copy Email</span>
                     </button>
                     <a
@@ -144,22 +144,22 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={onClose}
-                      className="col-span-2 flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/30 text-xs text-amber-200"
+                      className="col-span-2 flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-peach hover:bg-clay/20 border border-clay/30 text-xs text-clay"
                     >
                       <span className="flex items-center gap-2">
-                        <Globe size={14} className="text-amber-300 shrink-0" />
+                        <Globe size={14} className="text-clay shrink-0" />
                         <span>Visit {PROFILE.studioName} (auraforge.site)</span>
                       </span>
-                      <ArrowRight size={13} className="text-amber-300" />
+                      <ArrowRight size={13} className="text-clay" />
                     </a>
                     <a
                       href={PROFILE.github}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={onClose}
-                      className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs text-white"
+                      className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-navy/[0.04] hover:bg-navy/[0.09] border border-navy/10 text-xs text-navy"
                     >
-                      <Github size={14} className="text-zinc-300 shrink-0" />
+                      <Github size={14} className="text-slatecopy shrink-0" />
                       <span>Open GitHub</span>
                     </a>
                     <a
@@ -167,9 +167,9 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={onClose}
-                      className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs text-white"
+                      className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-navy/[0.04] hover:bg-navy/[0.09] border border-navy/10 text-xs text-navy"
                     >
-                      <Linkedin size={14} className="text-cyan-300 shrink-0" />
+                      <Linkedin size={14} className="text-pine shrink-0" />
                       <span>Open LinkedIn</span>
                     </a>
                   </div>
@@ -179,7 +179,7 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
               {/* Projects */}
               {matchedProjects.length > 0 && (
                 <div>
-                  <p className="px-2 pb-1.5 text-[10px] font-mono-tech uppercase tracking-wider text-zinc-500">
+                  <p className="px-2 pb-1.5 text-[10px] font-mono-tech uppercase tracking-wider text-slatecopy">
                     Projects
                   </p>
                   <div className="space-y-1">
@@ -192,18 +192,18 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
                           scrollToSection('#projects');
                           onSelectProject(project);
                         }}
-                        className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl hover:bg-white/[0.06] text-left transition-colors cursor-pointer group"
+                        className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl hover:bg-navy/[0.06] text-left transition-colors cursor-pointer group"
                       >
                         <div className="flex items-center gap-2.5 overflow-hidden">
-                          <FolderGit2 size={15} className="text-cyan-400 shrink-0" />
+                          <FolderGit2 size={15} className="text-pine shrink-0" />
                           <div className="overflow-hidden">
-                            <p className="text-sm font-medium text-white truncate group-hover:text-cyan-300">
+                            <p className="text-sm font-medium text-navy truncate group-hover:text-pine">
                               {project.title}
                             </p>
-                            <p className="text-[11px] text-zinc-400 truncate">{project.subtitle}</p>
+                            <p className="text-[11px] text-slatecopy truncate">{project.subtitle}</p>
                           </div>
                         </div>
-                        <span className="text-[10px] font-mono-tech text-amber-300 shrink-0">
+                        <span className="text-[10px] font-mono-tech text-clay shrink-0">
                           {project.language}
                         </span>
                       </button>
@@ -215,7 +215,7 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
               {/* Sections */}
               {matchedSections.length > 0 && (
                 <div>
-                  <p className="px-2 pb-1.5 text-[10px] font-mono-tech uppercase tracking-wider text-zinc-500">
+                  <p className="px-2 pb-1.5 text-[10px] font-mono-tech uppercase tracking-wider text-slatecopy">
                     Sections
                   </p>
                   <div className="space-y-1">
@@ -227,13 +227,13 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
                           scrollToSection(sec.href);
                           onClose();
                         }}
-                        className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-white/[0.06] text-sm text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                        className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-navy/[0.06] text-sm text-slatecopy hover:text-navy transition-colors cursor-pointer"
                       >
                         <span className="flex items-center gap-2.5">
-                          <Compass size={14} className="text-amber-400" />
+                          <Compass size={14} className="text-clay" />
                           {sec.label}
                         </span>
-                        <ArrowRight size={14} className="text-zinc-500" />
+                        <ArrowRight size={14} className="text-slatecopy" />
                       </button>
                     ))}
                   </div>

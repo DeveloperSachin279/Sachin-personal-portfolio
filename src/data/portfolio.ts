@@ -78,6 +78,26 @@ export const TECH_TICKER = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'no-dues-system',
+    title: 'CampusClear — No-Dues Management System',
+    subtitle: 'In use at my college',
+    category: 'fullstack',
+    description:
+      'I built CampusClear for my college. Students track their no-dues requests online, departments review them, and administrators give final clearance.',
+    highlights: [
+      'Eliminates manual paper sign-off queues across departments',
+      'Role-based approval tracking with React, Express & PostgreSQL',
+    ],
+    tags: ['React.js', 'Node.js', 'TypeScript', 'PostgreSQL'],
+    language: 'React.js, Node.js & TypeScript',
+    liveUrl: 'https://campusclear.site/',
+    githubUrl: 'https://github.com/DeveloperSachin279/No_Dues_Management_System',
+    featured: true,
+    year: '2026',
+    accent: 'cyan',
+    status: 'Production',
+  },
+  {
     id: 'what-the-studio',
     title: 'What The Studio (Auraforge)',
     subtitle: 'Digital Product, AI Automation & Brand Growth Studio',
@@ -96,26 +116,6 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     year: '2026',
     accent: 'gold',
-    status: 'Live',
-  },
-  {
-    id: 'no-dues-system',
-    title: 'No-Dues Management System',
-    subtitle: 'Automated Institutional Clearance Portal',
-    category: 'fullstack',
-    description:
-      'Digital campus clearance system digitizing multi-department No-Dues approvals, student status tracking, and administrative sign-offs.',
-    highlights: [
-      'Eliminates manual paper sign-off queues across departments',
-      'Role-based approval tracking with React, Express & PostgreSQL',
-    ],
-    tags: ['React.js', 'Node.js', 'TypeScript', 'PostgreSQL'],
-    language: 'React.js, Node.js & TypeScript',
-    liveUrl: 'https://no-dues-management-system.onrender.com/',
-    githubUrl: 'https://github.com/DeveloperSachin279/No_Dues_Management_System',
-    featured: true,
-    year: '2026',
-    accent: 'cyan',
     status: 'Live',
   },
   {
@@ -302,25 +302,6 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Open Source',
   },
   {
-    id: 'volt-ai',
-    title: 'Volt AI',
-    subtitle: 'Interactive AI Assistant Interface',
-    category: 'ai',
-    description:
-      'Lightweight JavaScript AI web experiment focused on responsive conversational UX and rapid prompt-to-response feedback.',
-    highlights: [
-      'Fast client-side prompt orchestration',
-      'Minimalist dark-mode conversational interface',
-    ],
-    tags: ['JavaScript', 'Python', 'HTML5', 'CSS3'],
-    language: 'JavaScript, Python, HTML & CSS',
-    githubUrl: 'https://github.com/DeveloperSachin279/Volt_ai',
-    featured: false,
-    year: '2026',
-    accent: 'cyan',
-    status: 'Open Source',
-  },
-  {
     id: 'ecommerce-storefront',
     title: 'Modern E-Commerce Storefront',
     subtitle: 'High-Conversion Retail & Cart Experience',
@@ -335,26 +316,6 @@ export const PROJECTS: ProjectItem[] = [
     language: 'TypeScript, React & HTML/CSS',
     liveUrl: 'https://akash-e-commerce-2wbk.vercel.app/',
     githubUrl: 'https://github.com/DeveloperSachin279/E-Commerce-Projects',
-    featured: false,
-    year: '2025',
-    accent: 'gold',
-    status: 'Live',
-  },
-  {
-    id: 'client-business-platform',
-    title: 'Client Business Web Platform',
-    subtitle: 'Bespoke Brand & Lead Conversion Site',
-    category: 'client',
-    description:
-      'Custom-designed business website crafted around client requirements with fast load times, clear service funnels, and responsive visual hierarchy.',
-    highlights: [
-      'Tailored layout architecture for client brand credibility',
-      'SEO-ready markup and mobile-first responsiveness',
-    ],
-    tags: ['TypeScript', 'React', 'Recharts', 'HTML/CSS'],
-    language: 'TypeScript, React & Recharts',
-    liveUrl: 'https://bussiness-website-client-based.vercel.app',
-    githubUrl: 'https://github.com/DeveloperSachin279/Bussiness_Website_Client_Based',
     featured: false,
     year: '2025',
     accent: 'gold',

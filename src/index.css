@@ -5,44 +5,50 @@
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #050608;
-  --color-obsidian-card: #0b0d12;
-  --color-gold: #d4af37;
-  --color-cyan-electric: #22d3ee;
+  --color-ivory: #fdfaf5;
+  --color-surface: #fffefa;
+  --color-navy: #121c2b;
+  --color-slatecopy: #515767;
+  --color-pine: #276655;
+  --color-mint: #dcece2;
+  --color-clay: #aa5429;
+  --color-peach: #fae6d5;
+  --color-line: #18253624;
 
   --breakpoint-xs: 26rem;
 }
 
 @layer base {
   :root {
-    --background: #050608;
-    --foreground: #f4f4f5;
-    --card: #0b0d12;
-    --card-foreground: #f4f4f5;
-    --popover: #0d1017;
-    --popover-foreground: #f4f4f5;
-    --primary: #d4af37;
-    --primary-foreground: #050608;
-    --secondary: #141821;
-    --secondary-foreground: #f4f4f5;
-    --muted: #181c26;
-    --muted-foreground: #9ca3af;
-    --accent: #22d3ee;
-    --accent-foreground: #050608;
-    --border: rgba(255, 255, 255, 0.08);
-    --ring: rgba(34, 211, 238, 0.45);
+    color-scheme: light;
+    --background: var(--color-ivory);
+    --foreground: var(--color-navy);
+    --card: var(--color-surface);
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --primary: var(--foreground);
+    --primary-foreground: var(--color-surface);
+    --secondary: var(--color-peach);
+    --secondary-foreground: var(--foreground);
+    --muted: var(--color-mint);
+    --muted-foreground: var(--color-slatecopy);
+    --accent: var(--color-mint);
+    --accent-foreground: var(--color-pine);
+    --border: var(--color-line);
+    --ring: var(--color-pine);
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #050608;
-    color: #f4f4f5;
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
   }
 
   body {
-    background-color: #050608;
-    color: #f4f4f5;
+    background-color: var(--background);
+    color: var(--foreground);
     margin: 0;
     padding: 0;
     overflow-x: hidden;

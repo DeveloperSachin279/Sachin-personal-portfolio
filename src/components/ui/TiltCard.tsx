@@ -12,7 +12,7 @@ export function TiltCard({
   children,
   className = '',
   maxTilt = 7,
-  glowColor = 'rgba(34, 211, 238, 0.14)',
+  glowColor = 'rgba(39, 102, 85, 0.06)',
 }: TiltCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [rotateX, setRotateX] = useState(0);
